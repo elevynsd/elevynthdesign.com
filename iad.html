@@ -1068,9 +1068,45 @@
       document.body.style.overflow = 'hidden';
     }
 
+    // Full-size lightbox sources — falls back to sets[lbSet] if no entry here
+    const lbSets = {
+      digital: [
+        'images/iad/full size/COME A LITTLE CLOSER.png',
+        'images/iad/full size/BREATHE OUT THE AIR.png',
+        'images/iad/full size/CHUNKING EXPRESS.png',
+        'images/iad/full size/43.png',
+        'images/iad/full size/45.png',
+        'images/iad/full size/44.png',
+        'images/iad/full size/SHARED DRINKS.png',
+        'images/iad/full size/22.png',
+        'images/iad/full size/21.png',
+        'images/iad/full size/20.png',
+        'images/iad/full size/19.png',
+        'images/iad/full size/18.png',
+        'images/iad/full size/17.png',
+        'images/iad/full size/16.png',
+        'images/iad/full size/15.png',
+        'images/iad/full size/14.png',
+        'images/iad/full size/13.png',
+        'images/iad/full size/12.png',
+        'images/iad/full size/11.png',
+        'images/iad/full size/10.png',
+        'images/iad/full size/9.png',
+        'images/iad/full size/8.png',
+        'images/iad/full size/7.png',
+        'images/iad/full size/6.png',
+        'images/iad/full size/5.png',
+        'images/iad/full size/4.png',
+        'images/iad/full size/3.png',
+        'images/iad/full size/2.png',
+        'images/iad/full size/1.png'
+      ]
+    };
+
     function updateLb() {
-      const arr = sets[lbSet];
-      document.getElementById('lb-img').src = arr[lbIdx];
+      const arr    = sets[lbSet];
+      const lbArr  = lbSets[lbSet] || arr;
+      document.getElementById('lb-img').src = lbArr[lbIdx] || arr[lbIdx];
       document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + arr.length;
       document.getElementById('lb-prev').disabled = lbIdx === 0;
       document.getElementById('lb-next').disabled = lbIdx === arr.length - 1;
